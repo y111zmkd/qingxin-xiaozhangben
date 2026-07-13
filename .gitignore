@@ -1,6 +1,14 @@
 node_modules/
 .next/
-public/
 out/
 dist/
 next-env.d.ts
+.edgeone/
+
+# Tencent Cloud EdgeOne
+.env
+.edgeone/*
+.tef_dist/*
+
+# Local deployment archives
+*.zip

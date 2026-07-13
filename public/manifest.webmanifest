@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "小账本 · 看清每一笔",
+  "short_name": "小账本",
+  "description": "清晰记录每一笔支出，直观看见钱花在哪里。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f1ea",
+  "theme_color": "#1e604b",
+  "icons": [
+    { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f4f1ea" />
+  <meta name="description" content="清晰、轻量的本地记账应用" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="小账本" />
+  <title>小账本 · 看清每一笔</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/icon-180.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow" id="todayLabel"></p>
+        <h1>你的钱，都花去哪儿了？</h1>
+      </div>
+      <button class="avatar" id="budgetShortcut" aria-label="设置预算">¥</button>
+    </header>
+
+    <section class="balance-card" aria-label="本月支出概览">
+      <div class="balance-head">
+        <span>本月已支出</span>
+        <button class="month-switch" id="monthSwitch" type="button"><span id="currentMonth"></span><span aria-hidden="true">⌄</span></button>
+      </div>
+      <div class="amount-row"><span class="currency">¥</span><strong id="monthTotal">0.00</strong></div>
+      <div class="budget-line">
+        <span id="budgetStatus">预算使用 0%</span>
+        <span id="budgetRemain">还可以花 ¥8,000</span>
+      </div>
+      <div class="budget-track" aria-hidden="true"><i id="budgetProgress"></i></div>
+    </section>
+
+    <section class="quick-stats" aria-label="快捷数据">
+      <article>
+        <span class="stat-icon warm" aria-hidden="true">今</span>
+        <div><small>今天花了</small><strong id="todayTotal">¥0.00</strong><em id="todayCompare">暂无支出</em></div>
+      </article>
+      <article>
+        <span class="stat-icon green" aria-hidden="true">均</span>
+        <div><small>本月日均</small><strong id="dailyAverage">¥0.00</strong><em>按本月天数</em></div>
+      </article>
+    </section>
+
+    <aside class="install-card" id="installCard" hidden>
+      <img src="assets/icon-192.png" alt="" />
+      <div><strong>安装小账本</strong><small>放到手机桌面，断网也能继续记账</small></div>
+      <button class="install-action" id="installApp" type="button">安装</button>
+      <button class="install-close" id="dismissInstall" type="button" aria-label="暂不安装">×</button>
+    </aside>
+
+    <section class="panel category-panel">
+      <div class="section-title">
+        <div><p>钱花在哪里</p><small>本月分类占比</small></div>
+        <strong id="topCategory">暂无记录</strong>
+      </div>
+      <div id="categoryList" class="category-list"></div>
+    </section>
+
+    <section class="panel trend-panel">
+      <div class="section-title">
+        <div><p>过去一周趋势</p><small id="trendSummary">最近 7 天</small></div>
+        <strong id="trendTotal">¥0</strong>
+      </div>
+      <div class="chart" id="trendChart" aria-label="最近七天消费柱状图"></div>
+    </section>
+
+    <section class="panel bills-panel">
+      <div class="section-title">
+        <div><p>最近账单</p><small id="billCount">0 笔记录</small></div>
+        <button class="text-button" id="clearAll" type="button">清空</button>
+      </div>
+      <div id="billList" class="bill-list"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="主导航">
+    <button class="nav-item active" type="button"><span aria-hidden="true">⌂</span>首页</button>
+    <button class="nav-item" id="billNav" type="button"><span aria-hidden="true">≡</span>账单</button>
+    <button class="add-button" id="openEntry" type="button" aria-label="记一笔"><span>＋</span></button>
+    <button class="nav-item" id="statsNav" type="button"><span aria-hidden="true">▥</span>趋势</button>
+    <button class="nav-item" id="settingsNav" type="button"><span aria-hidden="true">⚙</span>设置</button>
+  </nav>
+
+  <div class="sheet-backdrop" id="entryBackdrop" hidden>
+    <section class="entry-sheet" role="dialog" aria-modal="true" aria-labelledby="entryTitle">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div><small>快速记账</small><h2 id="entryTitle">记一笔支出</h2></div>
+        <button class="close-button" id="closeEntry" type="button" aria-label="关闭">×</button>
+      </div>
+      <form id="entryForm">
+        <label class="amount-input"><span>¥</span><input id="amountInput" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" aria-label="支出金额" required /></label>
+        <div class="quick-amounts" aria-label="快捷金额">
+          <button type="button" data-amount="10">¥10</button><button type="button" data-amount="20">¥20</button><button type="button" data-amount="50">¥50</button><button type="button" data-amount="100">¥100</button>
+        </div>
+        <p class="field-label">花在什么地方？</p>
+        <div class="category-picker" id="categoryPicker"></div>
+        <div class="form-row">
+          <label><span>备注</span><input id="noteInput" maxlength="30" placeholder="例如：午饭" /></label>
+          <label><span>日期</span><input id="dateInput" type="date" required /></label>
+        </div>
+        <button class="save-button" type="submit">保存这笔支出</button>
+      </form>
+    </section>
+  </div>
+
+  <div class="sheet-backdrop" id="budgetBackdrop" hidden>
+    <section class="entry-sheet compact-sheet" role="dialog" aria-modal="true" aria-labelledby="budgetTitle">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div><small>让花钱心里有数</small><h2 id="budgetTitle">设置每月预算</h2></div>
+        <button class="close-button" id="closeBudget" type="button" aria-label="关闭">×</button>
+      </div>
+      <form id="budgetForm">
+        <label class="amount-input"><span>¥</span><input id="budgetInput" type="number" min="1" step="100" inputmode="numeric" aria-label="每月预算" required /></label>
+        <p class="helper">预算只保存在当前浏览器中。首页会直观显示预算使用比例与剩余额度。</p>
+        <button class="save-button" type="submit">保存预算</button>
+      </form>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
