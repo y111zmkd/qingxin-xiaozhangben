@@ -1,5 +1,8 @@
-import { redirect } from 'next/navigation';
-
 export default function Home() {
-  redirect('/index.html');
+  return (
+    <main>
+      <meta httpEquiv="refresh" content="0; url=/index.html" />
+      <a href="/index.html">打开小账本</a>
+    </main>
+  );
 }
