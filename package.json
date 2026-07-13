@@ -2,15 +2,22 @@
   "name": "qingxin-xiaozhangben",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "prebuild": "node scripts/prepare-static.mjs",
-    "build": "next build && node scripts/prepare-dist.mjs",
-    "dev": "next dev",
-    "start": "next start"
+    "build": "vinext build && node scripts/prepare-dist-meta.mjs",
+    "dev": "vinext dev",
+    "start": "vinext start"
   },
   "dependencies": {
-    "next": "latest",
     "react": "latest",
-    "react-dom": "latest"
+    "react-dom": "latest",
+    "react-server-dom-webpack": "latest"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "latest",
+    "@vitejs/plugin-rsc": "latest",
+    "vinext": "latest",
+    "vite": "latest"
   }
 }

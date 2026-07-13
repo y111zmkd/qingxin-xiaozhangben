@@ -13,6 +13,7 @@ const STORAGE_KEY = 'xiaozhangben-v2';
 const initialState = { budget: 8000, expenses: [] };
 let state = loadState();
 let selectedCategory = 'food';
+let deferredInstallPrompt = null;
 
 const $ = (id) => document.getElementById(id);
 const money = (value, digits = 2) => Number(value || 0).toLocaleString('zh-CN', { minimumFractionDigits: digits, maximumFractionDigits: digits });
@@ -208,5 +209,47 @@ $('billNav').addEventListener('click', () => document.querySelector('.bills-pane
 $('statsNav').addEventListener('click', () => document.querySelector('.trend-panel').scrollIntoView({ behavior: 'smooth' }));
 $('monthSwitch').addEventListener('click', () => toast('当前展示本月数据'));
 document.addEventListener('keydown', (event) => { if (event.key === 'Escape') { closeSheet('entryBackdrop'); closeSheet('budgetBackdrop'); } });
+
+function isStandalone() {
+  return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+}
+
+function showInstallCard() {
+  if (!isStandalone() && localStorage.getItem('xiaozhangben-install-dismissed') !== '1') $('installCard').hidden = false;
+}
+
+window.addEventListener('beforeinstallprompt', (event) => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  showInstallCard();
+});
+
+$('installApp').addEventListener('click', async () => {
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    const { outcome } = await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    if (outcome === 'accepted') $('installCard').hidden = true;
+    return;
+  }
+  const isiOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  toast(isiOS ? '点 Safari 底部「分享」，再选「添加到主屏幕」' : '打开浏览器菜单，选择「安装应用」或「添加到主屏幕」');
+});
+
+$('dismissInstall').addEventListener('click', () => {
+  $('installCard').hidden = true;
+  localStorage.setItem('xiaozhangben-install-dismissed', '1');
+});
+
+window.addEventListener('appinstalled', () => {
+  $('installCard').hidden = true;
+  toast('小账本已安装到手机');
+});
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+
+setTimeout(showInstallCard, 1200);
 
 render();

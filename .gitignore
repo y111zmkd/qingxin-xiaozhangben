@@ -3,3 +3,4 @@ node_modules/
 public/
 out/
 dist/
+next-env.d.ts

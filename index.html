@@ -5,7 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#f4f1ea" />
   <meta name="description" content="清晰、轻量的本地记账应用" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="小账本" />
   <title>小账本 · 看清每一笔</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/icon-180.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -41,6 +47,13 @@
         <div><small>本月日均</small><strong id="dailyAverage">¥0.00</strong><em>按本月天数</em></div>
       </article>
     </section>
+
+    <aside class="install-card" id="installCard" hidden>
+      <img src="assets/icon-192.png" alt="" />
+      <div><strong>安装小账本</strong><small>放到手机桌面，断网也能继续记账</small></div>
+      <button class="install-action" id="installApp" type="button">安装</button>
+      <button class="install-close" id="dismissInstall" type="button" aria-label="暂不安装">×</button>
+    </aside>
 
     <section class="panel category-panel">
       <div class="section-title">
