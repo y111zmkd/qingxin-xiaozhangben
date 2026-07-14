@@ -247,7 +247,12 @@ window.addEventListener('appinstalled', () => {
 });
 
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  window.addEventListener('load', async () => {
+    try {
+      const registration = await navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' });
+      registration.update().catch(() => {});
+    } catch (_) { /* 离线缓存不可用时不影响正常记账 */ }
+  });
 }
 
 setTimeout(showInstallCard, 1200);
